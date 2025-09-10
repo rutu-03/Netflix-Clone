@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="icon" type="image/png"
+        href="https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <header class="landing-header">
+            <a href="#" class="netflix-logo">NETFLIX</a>
+            <div class="header-actions">
+                <div class="language-dropdown">
+                    <button class="language-btn">English</button>
+                </div>
+                <button class="signin-btn" onclick="openAuthModal('signin')">Sign In</button>
+            </div>
+        </header>
+
+        <div class="hero-section">
+            <h1>Unlimited movies, TV shows, and more</h1>
+            <h2>Watch anywhere. Cancel anytime.</h2>
+            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+
+            <div class="email-signup">
+                <form class="email-form" id="emailForm">
+                    <input type="email" class="email-input" id="landingEmail" placeholder="Email address" required>
+                    <button type="submit" class="get-started-btn">Get Started ></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+
+            <!-- Sign In Form -->
+            <form class="auth-form" id="signinForm">
+                <h1 id="authTitle">Sign In</h1>
+
+                <div class="form-group">
+                    <input type="email" class="form-input" id="authEmail" placeholder=" " required>
+                    <label class="form-label" for="authEmail">Email or phone number</label>
+                    <div class="error-message" id="emailError">Please enter a valid email.</div>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" class="form-input" id="authPassword" placeholder=" " required>
+                    <label class="form-label" for="authPassword">Password</label>
+                    <div class="error-message" id="passwordError">Your password must contain between 4 and 60
+                        characters.</div>
+                </div>
+
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <input type="text" class="form-input" id="authName" placeholder=" ">
+                    <label class="form-label" for="authName">Full Name</label>
+                    <div class="error-message" id="nameError">Please enter your name.</div>
+                </div>
+
+                <button type="submit" class="auth-btn" id="authSubmitBtn">
+                    <span id="authBtnText">Sign In</span>
+                    <div class="loading-spinner" id="authLoading"></div>
+                </button>
+
+                <div class="remember-me" id="rememberSection">
+                    <input type="checkbox" class="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <div class="form-help" id="helpSection">
+                    <a href="#" onclick="showHelp()">Need help?</a>
+                </div>
+
+                <div class="form-switch">
+                    <span id="switchText">New to Netflix? </span>
+                    <a href="#" id="switchLink" onclick="toggleAuthMode()">Sign up now</a>.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div class="home-page" id="homePage">
+        <header class="home-header" id="homeHeader">
+            <div style="display: flex; align-items: center;">
+                <a href="#" class="home-logo">NETFLIX</a>
+                <nav>
+                    <ul class="main-nav">
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#">TV Shows</a></li>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">New & Popular</a></li>
+                        <li><a href="#">My List</a></li>
+                        <li><a href="#">Browse by Languages</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="secondary-nav">
+                <button class="search-btn">🔍</button>
+                <button class="notifications-btn">🔔</button>
+                <div class="profile-menu">
+                    <div class="profile-pic" id="profilePic" onclick="toggleDropdown()">U</div>
+                    <div class="dropdown" id="profileDropdown">
+                        <a href="#" class="dropdown-item" onclick="manageProfiles()">Manage Profiles</a>
+                        <a href="#" class="dropdown-item" onclick="viewAccount()">Account</a>
+                        <a href="#" class="dropdown-item" onclick="helpCenter()">Help Center</a>
+                        <a href="#" class="dropdown-item" onclick="signOut()">Sign out of Netflix</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Stranger Things</h1>
+                <p class="hero-overview">When a young boy vanishes, a small town uncovers a mystery involving secret
+                    experiments, terrifying supernatural forces, and one strange little girl.</p>
+                <div class="hero-buttons">
+                    <button class="play-btn" onclick="playContent()">
+                        <span>▶</span> Play
+                    </button>
+                    <button class="info-btn"
+                        onclick="showInfo('Stranger Things', 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.')">
+                        <span>ℹ</span> More Info
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Rows -->
+        <div class="content-row">
+            <h2 class="row-title">Trending Now</h2>
+            <div class="row-container">
+                <div class="slider" id="trendingRow"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <h2 class="row-title">Netflix Originals</h2>
+            <div class="row-container">
+                <div class="slider" id="originalsRow"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <h2 class="row-title">Popular on Netflix</h2>
+            <div class="row-container">
+                <div class="slider" id="popularRow"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <h2 class="row-title">Action Movies</h2>
+            <div class="row-container">
+                <div class="slider" id="actionRow"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <h2 class="row-title">Comedies</h2>
+            <div class="row-container">
+                <div class="slider" id="comedyRow"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <h2 class="row-title">Horror Movies</h2>
+            <div class="row-container">
+                <div class="slider" id="horrorRow"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <h2 class="row-title">Documentaries</h2>
+            <div class="row-container">
+                <div class="slider" id="documentaryRow"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Info Modal -->
+    <div class="movie-modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeMovieModal()">&times;</button>
+            <div class="modal-hero">
+                <div class="modal-info">
+                    <h1 class="modal-title" id="modalTitle">Movie Title</h1>
+                    <p class="modal-overview" id="modalOverview">Movie description goes here...</p>
+                    <div class="modal-buttons">
+                        <button class="play-btn" onclick="playContent()">
+                            <span>▶</span> Play
+                        </button>
+                        <button class="info-btn" onclick="addToList()">
+                            <span>+</span> My List
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-details">
+                    <p><strong>Cast:</strong> Outstanding ensemble cast</p>
+                    <p><strong>Genres:</strong> Drama, Thriller, Action</p>
+                    <p><strong>This movie is:</strong> Exciting, Suspenseful, Emotional</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
